@@ -44,8 +44,28 @@ function animate() {
     // Do all of this inside of an infinite loop 
     requestAnimationFrame(animate);
 }
-// This is the 'starter' call, to begin the animation
-animate();
+
+
+
+function showMatrix() {
+    // Hide the map
+    const map = document.querySelector('#outerContainerMap');
+    map.style.display = 'none';
+
+    // Start the loop 
+    animate();
+
+    // Add Matrix body styling
+    document.body.style.margin = "0";
+    document.body.style.overflow = "hidden";
+    document.body.style.backgroundColor = "black";
+
+    // Select the canvas and make it visible
+    const canvas = document.querySelector('canvas');
+    canvas.style.display = 'block';
+    // Add a small animation to ease in the Matrix rain effect
+    canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1000, fill: 'forwards' });
+}
 
 // Allow the column width/height to change if the user changes the viewport size
 window.addEventListener("resize", function () {
@@ -95,6 +115,11 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     function displayContinentInfo(continentId) {
+        // Check if it's north-america, and fire off the Matrix effect if so
+        if (continentId === 'north-america') {
+            showMatrix();
+            return; // Stop the function here so it doesn't show the alert
+        }
         const info = continentInfo[continentId];
         if (info) {
             alert(`Continent: ${info.continent}\nRiver: ${info.river}\nMountain: ${info.mountain}\nLandmarks: ${info.landmarks}`);

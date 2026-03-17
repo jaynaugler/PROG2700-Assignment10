@@ -5,6 +5,10 @@
     flex-direction: column;
     align-items: center;
   }
+
+  #outerContainerMap {
+    display: block;
+  }
   
 /* Hide the matrix effect */
     canvas {
