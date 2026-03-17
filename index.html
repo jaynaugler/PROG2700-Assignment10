@@ -1,26 +1,47 @@
 <!--
 
-Project:
-LMD:
-Programmer:
-About project:
-
-                 N A D I A
+Project: Assignment 10 - Integrate Matrix Rain Effect into existing project
+Programmer: Justin Naugler
+About project: A World Map with secret Matrix rain effect easter egg
 -->
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>World Map (With Matrix Rain)</title>
-    <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="https://edube.org/uploads/media/default/0001/04/web-favicon.png" type="image/png">
 </head>
+
 <body>
+  <!-- Original World Map Code -->
+  <h1 class="text">Discover Your World &#x1F30D;</h1>
+  <p class="text">Click the button to learn about the continent you're on and some famous geographical features.</p>
+
+  <div id="container">
+    <img alt="clickable world map" src="https://edube.org/uploads/media/default/0001/04/continents.jpg"
+      usemap="#image-map" alt="World Map"> <map name="image-map"> <area alt="North America" title="North America"
+        id="north-america" coords="386,283,41,17" shape="rect" href="javascript:void(0);"> <area alt="South America"
+        title="South America" id="south-america" coords="209,501,358,288" shape="rect" href="javascript:void(0);">
+      <area alt="Europe" title="Europe" id="europe" coords="391,68,505,217" shape="rect" href="javascript:void(0);">
+      <area alt="Africa" title="Africa" id="africa" coords="533,217,387,448" shape="rect" href="javascript:void(0);">
+      <area alt="Asia" title="Asia" id="asia" coords="893,153,506,1" shape="rect" href="javascript:void(0);"> <area
+        alt="Australia and Oceania" title="Australia and Oceania" id="australia-and-oceania" coords="679,353,872,480"
+        shape="rect" href="javascript:void(0);"> </map>
+    <br>
+  </div>
+  <button id="discoverLocation">Discover Location</button>
+
+
+  <!-- Matrix canvas -->
   <canvas id="canvas"></canvas>
 
-  
+
 
   <script src="script.js" defer></script>
 </body>
+
 </html>
