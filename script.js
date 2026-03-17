@@ -11,16 +11,17 @@ canvas.height = window.innerHeight;
 
 // Create the alphanumeric characters for the 'Matrix' effect
 const letters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-const fontSize = 18;
+const fontSize = 18; // Sets the size of the text in pixels and determines the spacing between columns/rows
 const columns = Math.floor(canvas.width / fontSize); // Allow it to be responsive by calculating how many columns will fit
 
 // Randomly select where the Strings will appear
-let drops = [];
+let drops = []; // The drops array stores the current Y-coordinate (or row number) for each individual column on the screen
 for (let i = 0; i < columns; i++) {
     drops[i] = Math.random() * canvas.height / fontSize;
 }
 
-// Draw a semi-transparent rectangle of the entire screen
+// Draw a semi-transparent black rectangle over the entire canvas on every frame.
+// This doesn't completely erase the previous frame (which is what creates the fading visual "trail" effect behind the letters.)
 function animate() {
     ctx.fillStyle = "rgba(0, 0, 0, 0.1)";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
